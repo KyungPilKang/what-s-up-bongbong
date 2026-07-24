@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.iptime.mapper.LoginMapper">
+	<select id="submitUser" parameterType="hashMap" resultType="hashMap">
+	        SELECT TOP 1 *
+	          FROM bongbong.dbo.userInfo WITH(READUNCOMMITTED)
+	         WHERE user_id = #{user_id};
+	</select>
+</mapper>

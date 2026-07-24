@@ -1,0 +1,29 @@
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<html>
+<head>
+<title>Home</title>
+<script src="/resources/js/code.jquery.com_jquery-3.7.0.min.js"></script>
+<script type="text/javascript">
+	$(function (){
+
+	});
+</script>
+</head>
+<body>
+	<h1>Hello world!</h1>
+
+	<P>The time on the server is ${serverTime}.</P>
+	GET 테스트 <br/>
+	<form name="getForm" method="GET" action="GET.do">
+		<input type="text" name="result" value=""/>
+		<input type="submit" value="테스트">
+	</form>
+
+	POST 테스트 <br/>
+	<form name="postForm" method="POST" action="POST.do">
+		<input type="text" name="result" value=""/>
+		<input type="submit" value="테스트">
+	</form>
+</body>
+</html>
