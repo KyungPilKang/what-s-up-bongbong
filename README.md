@@ -1,128 +1,132 @@
-# What's Up Bongbong 2 🐾
 
-**Repository:** [https://github.com/KyungPilKang/what-s-up-bongbong2](https://github.com/KyungPilKang/what-s-up-bongbong2)  
-**Description:** A companion safety solution for pets, powered by object detection and multimodal language models.
+# 🐶 What's Up BongBong (와썹 봉봉)
 
----
-
-## 📖 Overview
-
-**What's Up Bongbong 2** is a home CCTV monitoring assistant that works alongside pet owners to ensure the safety of pets left alone at home.  
-Leveraging **YOLO object detection** for real-time monitoring and **multimodal LLMs** for anomaly detection, this project acts as an intelligent co-pilot for home surveillance.
+> **AI Speaker-based Pet Care Solution for Abnormal Sound Detection**  
+> Detect abnormal situations of pets in real time using AI-powered voice recognition and IoT devices.
 
 ---
 
-## 🎯 Background & Purpose
+## 📌 Project Overview
 
-- **"Bongbong"** is the name of one of our team members’ dogs.  
-- Many pet owners rely on home CCTVs to keep their pets safe, but it's impractical to watch the footage all the time.
-- This project supplements that monitoring process, detecting unusual situations in real-time and notifying owners.
+**What's Up BongBong** is an AI-based IoT solution designed to monitor pets when their owners are away.  
+By continuously analyzing surrounding sounds, the system detects abnormal situations and notifies the owner in real time.
 
----
-
-## 🛠 Tech Stack
-
-| Category            | Technologies |
-|---------------------|--------------|
-| **OS**              | Windows Server 2016 |
-| **Dashboard**       | Java 1.8+, Tomcat 9+, Python 3.13, FastAPI 0.115.11, MSSQL |
-| **Object Detection**| Ultralytics YOLOv8n |
-| **LLM Framework**   | Ollama |
-| **Anomaly Detection Models** | YOLOv8n, openbmb/minicpm-o2.6:8, qwen2.5vl:7b, llava:7b |
+This project focuses not only on detection, but also on **continuous model improvement through real-world feedback**.
 
 ---
 
-## 🏗 Architecture
+## 🎯 Key Features
 
-> **Core Idea:**  
-> 1. Real-time object detection via YOLO  
-> 2. Detected pet regions analyzed by multimodal LLMs  
-> 3. Ensemble decision-making for reliable anomaly detection
-
-**Workflow:**
-1. **Camera Registration & ROI Setup**
-   - Supports any RTSP-enabled camera.
-   - Define detection regions using top-left and bottom-right coordinates as percentages.
-   - YOLO detects pets **only within the ROI**.
-   
-2. **Pet Risk Detection**
-   - YOLO handles **fast, real-time** detection.
-   - Multimodal LLMs provide **detailed context** for each detected pet.
-   - Custom rules (`barking`, `falling`, `dangerous object ingestion`, etc.) can be set with sensitivity levels.
-   
-3. **Alarm System**
-   - If **≥2 out of 3 LLM models** detect an anomaly, an alarm is triggered.
-   - View historical alarms with timestamp, image, and decision result.
-   - Optionally send alarms to Slack via Webhook.
+- 🎧 Real-time audio monitoring using AI Speaker
+- 🤖 Abnormal sound detection with deep learning
+- 🚨 Instant Slack notification on abnormal events
+- 📊 Admin Dashboard for monitoring & feedback
+- 🔁 Continuous model fine-tuning and deployment
 
 ---
 
-## 🚀 Installation & Execution
+## 🧠 AI Model
 
-### 1️⃣ Database Setup
-Install **MSSQL Server** and import the DDL from:  
-[`bongbong2_mssql_ddl`](https://github.com/KyungPilKang/what-s-up-bongbong2/tree/main/bongbong2_mssql_ddl)
+- **Model**: Facebook (META) `wav2vec 2.0`
+- **Task**: Audio classification (Normal / Abnormal)
+- **Inference Environment**:
+  - Home CCTV or Any IoT Speaker
+  - Edge-based real-time inference
 
-### 2️⃣ Backend
-```bash
-cd bongbong2_python
-uvicorn run main:app --host 0.0.0.0 --port 28081
-```
+---
 
-### 3️⃣ AI Process
-```bash
-cd bongbong2_python
-python run_abnormal_detector.py
-```
+## 🗂️ Dataset
 
-### 4️⃣ Frontend
-Import the `bongbong2` directory into **Eclipse**.  
-Run the project and open:
+### Primary Datasets
+- **AI Hub**
+  - Emergency sound/audio dataset
+  - Urban sound dataset
+
+### Supplementary Dataset
+- **Kaggle**
+  - Audio Cats and Dogs dataset
+
+### Data Strategy
+- Binary classification (Normal / Abnormal)
+- Abnormal case enhancement using external datasets
+- Incremental improvement of Normal data based on client feedback
+
+---
+
+## 🏗️ System Architecture
 
 ```
-http://localhost:8000
+[ IoT Speaker ]
+      │
+      ▼
+(Audio Capture & AI Inference)
+      │
+      ▼
+[ Abnormal Detection ]
+      │
+      ├─ Slack Notification
+      │
+      ▼
+[ Admin Dashboard ]
+      │
+      ├─ Event Review
+      ├─ False Positive Feedback
+      ├─ Model Fine-Tuning
+      ▼
+[ Updated AI Model ]
 ```
 
-## 📊 Key Features
+---
 
-- **Customizable Detection Rules** – Define custom names, conditions, and sensitivity levels.
-- **ROI-based Detection** – Limit object detection to user-defined areas.
-- **Model Ensemble** – Combines YOLO with 3 multimodal LLMs for higher accuracy.
-- **Slack Integration** – Receive real-time alerts on your mobile device.
-- **Flexible Setup** – Works with any RTSP-supported home CCTV.
+## 🖥️ Admin Dashboard
 
-## 📈 Benefits & Use Cases
-- Provides real-time, AI-assisted pet monitoring without the need for constant manual observation.  
-- Simple deployment with just a home CCTV and a GPU-equipped PC.  
-- Easily adaptable to various pet environments through ROI configuration and customizable prompts.  
-
-**Applicable in:**  
-- Pet owners’ homes  
-- Pet hotels and shelters  
-- Veterinary clinics  
+### Main Functions
+1. Display abnormal event timestamps and snapshots
+2. Review detected abnormal situations
+3. Mark false positives
+4. Provide feedback to AI model
+5. Fine-tune and switch models after retraining
 
 ---
 
-## 🔮 Future Roadmap
-- *What's Up Bongbong 3*: Mobile app integration for instant alarm notifications.  
-- Expanded support for CCTV protocols beyond RTSP.  
-- Improved MLOps integration for fine-tuning open-source models.  
+## 🔔 Notification System
+
+- **Slack Message Alert**
+  - Real-time notification to pet owners
+  - Event-based alerting system
 
 ---
 
-## ⚠ Limitations
-- Currently supports only RTSP-enabled cameras.  
-- Performance is highly dependent on user-defined detection rules.  
-- No fine-tuning yet — uses pre-trained open-source models only.  
+## 🧰 Tech Stack
+
+### AI / ML
+- Python
+- PyTorch
+- wav2vec 2.0
+
+### Data
+- AI Hub
+- Kaggle
+
+### Backend & Integration
+- Slack API
+- Web-based Admin Dashboard
 
 ---
 
-## 🏆 Innovation & Differentiation
-- Instant compatibility with any RTSP-enabled home CCTV.  
-- Customizable anomaly detection using ROI and LLM prompts.  
-- Ensemble of three multimodal LLMs for more accurate anomaly detection.  
+## 👥 Team Project
+
+This project was developed as a **team-based project**, covering:
+- AI model development / Dataset engineering
+- Dashboard & feedback pipeline design
+
+Each team member contributed across both **AI research and system implementation**, aiming to build a practical and deployable AI solution.
 
 ---
 
-## 📜 License
-- **AGPL-3.0 License**: This [OSI-approved](https://opensource.org/license) open-source license is perfect for students, researchers, and enthusiasts. It encourages open collaboration and knowledge sharing.
+## 🌱 Future Improvements
+
+- Multi-pet sound classification
+- Expanded abnormal sound categories
+- Mobile app integration
+- Cloud-based model management
